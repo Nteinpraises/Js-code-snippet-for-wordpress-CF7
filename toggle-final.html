@@ -1,0 +1,59 @@
+<!-- 
+  Paste this into a "Custom HTML" block in WordPress,
+  placed AFTER your Contact Form 7 shortcode on the same page.
+  OR add via WPCode as a footer script (no <script> tags needed there).
+-->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // Find the hidden CF7 checkbox for the slider/status field
+  var sliderWrap = document.querySelector('.cu-slider');
+  if (!sliderWrap) return;
+
+  var realCheckbox = sliderWrap.querySelector('input[type="checkbox"]');
+  if (!realCheckbox) return;
+
+  // Build the visual toggle
+  var track = document.createElement('div');
+  track.className = 'cu-toggle-track';
+
+  var knob = document.createElement('div');
+  knob.className = 'cu-toggle-knob';
+
+  var label = document.createElement('span');
+  label.className = 'cu-toggle-label';
+  label.textContent = 'status';
+
+  track.appendChild(knob);
+
+  // Insert them into the list-item
+  var listItem = sliderWrap.querySelector('.wpcf7-list-item');
+  if (listItem) {
+    listItem.appendChild(track);
+    listItem.appendChild(label);
+  }
+
+  // Sync visual state with real checkbox
+  function syncToggle() {
+    if (realCheckbox.checked) {
+      track.classList.add('active');
+    } else {
+      track.classList.remove('active');
+    }
+  }
+
+  // Click the visual track to toggle the real checkbox
+  track.addEventListener('click', function () {
+    realCheckbox.checked = !realCheckbox.checked;
+    syncToggle();
+  });
+
+  label.addEventListener('click', function () {
+    realCheckbox.checked = !realCheckbox.checked;
+    syncToggle();
+  });
+
+  // Set initial state
+  syncToggle();
+});
+</script>
